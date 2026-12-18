@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VOGUEVERSE | Your Personal Style</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+    <header class="navbar">
+      <div class="logo" onclick="showHome()">VOGUEVERSE<span>.</span></div>
+
+      <nav>
+        <a
+          href="#"
+          class="nav-link active"
+          onclick="
+            event.preventDefault();
+            showHome();
+            setActiveNav(this);
+          "
+        >
+          HOME
+        </a>
+
+        <a
+          href="#"
+          class="nav-link"
+          onclick="
+            event.preventDefault();
+            showWardrobe();
+            setActiveNav(this);
+          "
+        >
+          MY WARDROBE
+        </a>
+
+        <a
+          href="#"
+          class="nav-link"
+          onclick="
+            event.preventDefault();
+            showFavourites();
+            setActiveNav(this);
+          "
+        >
+          FAVOURITES
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME PAGE -->
+      <section id="home" class="page active">
+        <div class="vv-hero">
+          <!-- LEFT CONTENT -->
+          <section class="vv-left">
+            <p class="vv-eyebrow">THE NEW EXPRESSION OF STYLE</p>
+
+            <h1 class="vv-title">
+              Elegance is<br />
+              an <em>attitude.</em>
+            </h1>
+
+            <p class="vv-subtitle">
+              Discover your personal style. Explore timeless combinations and
+              create looks that express who you are.
+            </p>
+
+            <button class="vv-cta" type="button" onclick="showStyles()">
+              EXPLORE COLLECTION →
+            </button>
+
+            <div class="vv-footer-meta">
+              <span>01 — PERSONAL STYLE</span>
+              <span>VOGUEVERSE COLLECTION</span>
+            </div>
+          </section>
+
+          <!-- RIGHT CLOTHING DISPLAY -->
+          <section class="vv-right">
+            <div class="vv-display">
+              <div class="vv-display-heading">V / V</div>
+
+              <div class="vv-men-label">THE MEN'S COLLECTION</div>
+
+              <div class="vv-women-label">THE WOMEN'S COLLECTION</div>
+
+              <div class="vv-clothing-grid">
+                <!-- MEN'S CLOTHING -->
+                <div class="vv-clothing-item">
+                  <img src="images/men-suit.png" alt="Men's black suit" />
+                </div>
+
+                <div class="vv-clothing-item">
+                  <img src="images/men-shirt.png" alt="Men's formal shirt" />
+                </div>
+
+                <div class="vv-clothing-item">
+                  <img src="images/men-blazer.png" alt="Men's beige blazer" />
+                </div>
+
+                <!-- WOMEN'S CLOTHING -->
+                <div class="vv-clothing-item">
+                  <img
+                    src="images/women-burgundy.png"
+                    alt="Burgundy evening dress"
+                  />
+                </div>
+
+                <div class="vv-clothing-item">
+                  <img src="images/women-cream.png" alt="Cream evening dress" />
+                </div>
+
+                <div class="vv-clothing-item">
+                  <img src="images/women-black.png" alt="Black evening dress" />
+                </div>
+              </div>
+
+              <!-- CENTRE TEXT -->
+              <div class="vv-eternal-circle">
+                <h2>
+                  STYLE<br />
+                  IS<br />
+                  ETERNAL
+                </h2>
+
+                <span>──── ◆ ────</span>
+              </div>
+
+              <div class="vv-display-bottom">
+                TIMELESS FASHION<br />
+                EFFORTLESS ELEGANCE
+              </div>
+            </div>
+
+            <span class="vv-side-text"> THE ART OF DRESSING WELL </span>
+          </section>
+        </div>
+      </section>
+
+      <!-- MEN AND WOMEN SELECTION PAGE -->
+      <section id="stylesPage" class="page">
+        <button type="button" class="back-button" onclick="showHome()">
+          ← Home
+        </button>
+
+        <p class="eyebrow">CHOOSE YOUR COLLECTION</p>
+
+        <h1>Who are you styling for?</h1>
+
+        <div class="choice-grid">
+          <div class="choice-card" onclick="selectGender('Men')">
+            <span>01</span>
+            <h2>MEN</h2>
+            <p>Explore men's fashion</p>
+          </div>
+
+          <div class="choice-card" onclick="selectGender('Women')">
+            <span>02</span>
+            <h2>WOMEN</h2>
+            <p>Explore women's fashion</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WARDROBE PAGE -->
+      <section id="wardrobePage" class="page">
+        <button type="button" class="back-button" onclick="showHome()">
+          ← Home
+        </button>
+
+        <p class="eyebrow">YOUR PERSONAL CLOSET</p>
+
+        <h1>My Wardrobe</h1>
+
+        <p class="section-description">
+          Select the colours of clothes you already own.
+        </p>
+
+        <div class="wardrobe-panel">
+          <h2>01. Shirt / Top Colours</h2>
+
+          <p>Select all the colours you have.</p>
+
+          <div id="shirtColours" class="colour-grid"></div>
+
+          <div class="section-divider"></div>
+
+          <h2>02. Pant / Bottom Colours</h2>
+
+          <p>Select all the colours you have.</p>
+
+          <div id="pantColours" class="colour-grid"></div>
+
+          <button
+            type="button"
+            class="main-button generate-button"
+            onclick="generateWardrobeOutfits()"
+          >
+            GENERATE MY OUTFITS
+          </button>
+
+          <p id="wardrobeMessage" class="message"></p>
+        </div>
+      </section>
+
+      <!-- OUTFIT GALLERY PAGE -->
+      <section id="galleryPage" class="page">
+        <button type="button" class="back-button" onclick="backToStyles()">
+          ← Back
+        </button>
+
+        <p class="eyebrow" id="galleryEyebrow">YOUR COLLECTION</p>
+
+        <h1 id="galleryTitle">Outfit Combinations</h1>
+
+        <p id="galleryDescription" class="section-description"></p>
+
+        <div class="gallery-tools">
+          <span id="outfitCount">0 outfits</span>
+
+          <select id="sortSelect" onchange="renderOutfits()">
+            <option value="default">Default order</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+
+        <div id="outfitGrid" class="outfit-grid"></div>
+      </section>
+
+      <!-- OUTFIT DETAILS PAGE -->
+      <section id="detailsPage" class="page">
+        <button type="button" class="back-button" onclick="backToGallery()">
+          ← Back to outfits
+        </button>
+
+        <div id="outfitDetails"></div>
+      </section>
+
+      <!-- FAVOURITES PAGE -->
+      <section id="favouritesPage" class="page">
+        <button type="button" class="back-button" onclick="showHome()">
+          ← Home
+        </button>
+
+        <p class="eyebrow">YOUR SAVED LOOKS</p>
+
+        <h1>My Favourites</h1>
+
+        <div id="favouritesGrid" class="outfit-grid"></div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <h2>VOGUEVERSE<span>.</span></h2>
+
+      <p>Discover your style. Create your identity.</p>
+
+      <small>© 2026 VOGUEVERSE. All rights reserved.</small>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+  </body>
+</html>
